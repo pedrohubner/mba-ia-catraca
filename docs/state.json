@@ -74,21 +74,21 @@
       "id": "F07",
       "name": "Cancelamento de evento",
       "wave": "W4",
-      "status": "planned",
+      "status": "in_evaluation",
       "folder": "docs/features/F07-cancelamento",
       "branch": null,
-      "pr": null,
+      "pr": 9,
       "latestReport": null
     },
     {
       "id": "F08",
       "name": "Painel do evento",
       "wave": "W4",
-      "status": "planned",
+      "status": "done",
       "folder": "docs/features/F08-painel",
       "branch": null,
-      "pr": null,
-      "latestReport": null
+      "pr": 8,
+      "latestReport": "docs/features/F08-painel/evaluations/2026-12-06-1701-aa8fbcc.md"
     }
   ]
 }
