@@ -74,11 +74,11 @@
       "id": "F07",
       "name": "Cancelamento de evento",
       "wave": "W4",
-      "status": "in_evaluation",
+      "status": "done",
       "folder": "docs/features/F07-cancelamento",
-      "branch": null,
-      "pr": 9,
-      "latestReport": null
+      "branch": "feat/F07-cancelamento",
+      "pr": "https://github.com/pedrohubner/mba-ia-catraca/pull/9",
+      "latestReport": "docs/features/F07-cancelamento/evaluations/2026-12-06-1705-bad4f62.md"
     },
     {
       "id": "F08",
@@ -86,8 +86,8 @@
       "wave": "W4",
       "status": "done",
       "folder": "docs/features/F08-painel",
-      "branch": null,
-      "pr": 8,
+      "branch": "feat/F08-painel",
+      "pr": "https://github.com/pedrohubner/mba-ia-catraca/pull/8",
       "latestReport": "docs/features/F08-painel/evaluations/2026-12-06-1701-aa8fbcc.md"
     }
   ]

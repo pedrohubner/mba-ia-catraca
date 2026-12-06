@@ -9,6 +9,7 @@ Catraca: venda de ingressos para eventos pequenos (vitrine web + API de parceiro
 | Subir tudo | `./scripts/up.sh` | build + `app` + `db`; migrações e seed rodam no boot; retorna quando `/health` responde |
 | Derrubar tudo | `./scripts/down.sh` | remove containers e rede do projeto `catraca` (`--volumes` também apaga os dados) |
 | Gates | `./scripts/gates.sh` | typecheck + Vitest num Postgres próprio (projeto `catraca-gates`); tem que passar antes de qualquer PR. Em worktrees paralelas use `GATES_PROJECT=gates-fXX ./scripts/gates.sh` |
+| Fluxo | `./scripts/flow.sh` | passos 1–16 do Fluxo do avaliador por HTTP contra o produto no ar (~3 min); `BURST_ROUNDS=10` para mais rajadas |
 | Logs | `docker compose -p catraca logs -f app` | |
 | psql | `docker compose -p catraca exec db psql -U catraca` | |
 
