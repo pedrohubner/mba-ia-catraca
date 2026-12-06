@@ -8,11 +8,13 @@ Catraca: venda de ingressos para eventos pequenos (vitrine web + API de parceiro
 |---|---|---|
 | Subir tudo | `./scripts/up.sh` | build + `app` + `db`; migrações e seed rodam no boot; retorna quando `/health` responde |
 | Derrubar tudo | `./scripts/down.sh` | remove containers e rede do projeto `catraca` (`--volumes` também apaga os dados) |
-| Gates | `./scripts/gates.sh` | typecheck + Vitest num Postgres próprio (projeto `catraca-gates`); tem que passar antes de qualquer PR |
+| Gates | `./scripts/gates.sh` | typecheck + Vitest num Postgres próprio (projeto `catraca-gates`); tem que passar antes de qualquer PR. Em worktrees paralelas use `GATES_PROJECT=gates-fXX ./scripts/gates.sh` |
 | Logs | `docker compose -p catraca logs -f app` | |
 | psql | `docker compose -p catraca exec db psql -U catraca` | |
 
 Endereços: web e API em `http://localhost:3000` (API em `/api/partner/*`). Chave de parceiro padrão: `catraca-partner-dev-key`. Contas da seed: ver [README](README.md#credenciais).
+
+**Waves paralelas:** cada implementador trabalha só na sua worktree, roda os gates com `GATES_PROJECT` próprio e **não** usa `./scripts/up.sh` (a porta 3000 é única na máquina); o smoke no ambiente real é feito depois, um de cada vez.
 
 O host só precisa de Docker e Bash. Não rode `npm install` no host para validar nada: os gates rodam no container.
 
