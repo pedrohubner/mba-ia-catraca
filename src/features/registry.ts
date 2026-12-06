@@ -3,6 +3,7 @@ import { accountsFeature } from './f01-accounts/feature.js';
 import { eventsFeature } from './f02-events/feature.js';
 import { purchaseFeature } from './f03-purchase/feature.js';
 import { gatewayFeature } from './f04-gateway/feature.js';
+import { partnerApiFeature } from './f05-partner-api/feature.js';
 import { checkinFeature } from './f06-checkin/feature.js';
 
 /**
@@ -14,5 +15,6 @@ export const features: Feature[] = [
   eventsFeature,
   purchaseFeature,
   gatewayFeature,
+  partnerApiFeature,
   checkinFeature,
 ];
