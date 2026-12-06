@@ -14,7 +14,9 @@ Pré-requisitos: **Docker** (com Compose v2) e **Bash**. Node não é necessári
 | Derrubar (todos os containers e a rede do projeto) | `./scripts/down.sh` |
 | Gates (typecheck + testes automatizados) | `./scripts/gates.sh` |
 
-`./scripts/down.sh --volumes` também apaga os dados do banco.
+`./scripts/down.sh --volumes` também apaga os dados do banco. A seed também pode ser rodada de novo à mão, sem erro: `docker compose -p catraca exec app npm run seed`.
+
+> Se outro processo da sua máquina escutar só em `[::1]:3000` (ex.: um dev server), `localhost` pode cair nele. Nesse caso use `http://127.0.0.1:3000`.
 
 ## Endereços
 

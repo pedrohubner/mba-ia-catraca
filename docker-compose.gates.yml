@@ -1,0 +1,30 @@
+# Ambiente isolado dos gates: Postgres descartável (tmpfs) + container de testes.
+name: catraca-gates
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  tests:
+    build:
+      context: .
+      target: test
+    image: catraca-tests:local
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca_test
+      PARTNER_API_KEY: test-partner-key
+      GATEWAY_DELAY_SCALE: "0.01"
+    depends_on:
+      db:
+        condition: service_healthy

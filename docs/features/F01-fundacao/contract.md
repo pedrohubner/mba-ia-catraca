@@ -7,7 +7,7 @@ Feature: Fundação, harness e contas · PRD: F01-CA01…CA08 · Cross-feature a
 - Docker em execução, Bash, `curl`. Nada de Node no host é necessário.
 - Porta 3000 livre.
 - Repositório no commit avaliado, sem alterações locais (`git status --porcelain` vazio).
-- Variáveis usadas abaixo: `WEB=http://localhost:3000`.
+- Variáveis usadas abaixo: `WEB=http://localhost:3000`. Se `localhost` resolver para outro serviço em `[::1]:3000` na máquina do avaliador, use `WEB=http://127.0.0.1:3000`.
 
 ## Itens
 
