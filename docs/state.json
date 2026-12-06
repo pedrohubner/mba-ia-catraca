@@ -10,13 +10,85 @@
     "done": "último relatório aprova tudo e o PR está na main"
   },
   "features": [
-    { "id": "F01", "name": "Fundação, harness e contas", "wave": "W0", "status": "specified", "folder": "docs/features/F01-fundacao", "branch": "feat/F01-fundacao", "pr": null, "latestReport": null },
-    { "id": "F02", "name": "Eventos do organizador e vitrine", "wave": "W1", "status": "planned", "folder": "docs/features/F02-eventos", "branch": null, "pr": null, "latestReport": null },
-    { "id": "F03", "name": "Compra pela vitrine e Meus ingressos", "wave": "W2", "status": "planned", "folder": "docs/features/F03-compra", "branch": null, "pr": null, "latestReport": null },
-    { "id": "F04", "name": "Gateway simulado e confirmação assíncrona", "wave": "W3", "status": "planned", "folder": "docs/features/F04-gateway", "branch": null, "pr": null, "latestReport": null },
-    { "id": "F05", "name": "API de parceiros", "wave": "W3", "status": "planned", "folder": "docs/features/F05-api-parceiros", "branch": null, "pr": null, "latestReport": null },
-    { "id": "F06", "name": "Check-in", "wave": "W3", "status": "planned", "folder": "docs/features/F06-checkin", "branch": null, "pr": null, "latestReport": null },
-    { "id": "F07", "name": "Cancelamento de evento", "wave": "W4", "status": "planned", "folder": "docs/features/F07-cancelamento", "branch": null, "pr": null, "latestReport": null },
-    { "id": "F08", "name": "Painel do evento", "wave": "W4", "status": "planned", "folder": "docs/features/F08-painel", "branch": null, "pr": null, "latestReport": null }
+    {
+      "id": "F01",
+      "name": "Fundação, harness e contas",
+      "wave": "W0",
+      "status": "done",
+      "folder": "docs/features/F01-fundacao",
+      "branch": "feat/F01-fundacao",
+      "pr": "https://github.com/pedrohubner/mba-ia-catraca/pull/1",
+      "latestReport": "docs/features/F01-fundacao/evaluations/2026-12-06-1616-f84cb32.md"
+    },
+    {
+      "id": "F02",
+      "name": "Eventos do organizador e vitrine",
+      "wave": "W1",
+      "status": "in_progress",
+      "folder": "docs/features/F02-eventos",
+      "branch": "feat/F02-eventos",
+      "pr": null,
+      "latestReport": null
+    },
+    {
+      "id": "F03",
+      "name": "Compra pela vitrine e Meus ingressos",
+      "wave": "W2",
+      "status": "planned",
+      "folder": "docs/features/F03-compra",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    {
+      "id": "F04",
+      "name": "Gateway simulado e confirmação assíncrona",
+      "wave": "W3",
+      "status": "planned",
+      "folder": "docs/features/F04-gateway",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    {
+      "id": "F05",
+      "name": "API de parceiros",
+      "wave": "W3",
+      "status": "planned",
+      "folder": "docs/features/F05-api-parceiros",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    {
+      "id": "F06",
+      "name": "Check-in",
+      "wave": "W3",
+      "status": "planned",
+      "folder": "docs/features/F06-checkin",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    {
+      "id": "F07",
+      "name": "Cancelamento de evento",
+      "wave": "W4",
+      "status": "planned",
+      "folder": "docs/features/F07-cancelamento",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    },
+    {
+      "id": "F08",
+      "name": "Painel do evento",
+      "wave": "W4",
+      "status": "planned",
+      "folder": "docs/features/F08-painel",
+      "branch": null,
+      "pr": null,
+      "latestReport": null
+    }
   ]
 }
