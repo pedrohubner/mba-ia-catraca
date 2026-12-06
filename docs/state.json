@@ -54,11 +54,11 @@
       "id": "F05",
       "name": "API de parceiros",
       "wave": "W3",
-      "status": "in_evaluation",
+      "status": "done",
       "folder": "docs/features/F05-api-parceiros",
       "branch": "feat/F05-api-parceiros",
       "pr": "https://github.com/pedrohubner/mba-ia-catraca/pull/7",
-      "latestReport": null
+      "latestReport": "docs/features/F05-api-parceiros/evaluations/2026-12-06-1645-5a177ba.md"
     },
     {
       "id": "F06",
