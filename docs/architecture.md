@@ -94,7 +94,7 @@ payment_requests(ticket_id text pk fk tickets, outcome text check (outcome in ('
 ## Gateway de pagamento
 
 - Porta (F03): `PaymentGateway.requestPayment(tx, { ticketId, cardNumber })`, chamada dentro da transação da compra. A compra responde sem esperar a resposta (R06).
-- Adaptador simulado (F04): decide o resultado pelo final do cartão, sorteia o atraso na faixa da tabela do brief, grava em `payment_requests` (`respond_at = now() + atraso`). Um worker no mesmo processo, a cada 250 ms, pega os pedidos vencidos (`FOR UPDATE SKIP LOCKED`) e aplica o resultado com I3.
+- Adaptador simulado (F04): decide o resultado pelo final do cartão, sorteia o atraso na faixa da tabela do brief, grava em `payment_requests` (`respond_at = now() + atraso`). Um worker no mesmo processo, a cada 200 ms, pega os pedidos vencidos (`FOR UPDATE SKIP LOCKED`) e aplica o resultado com I3.
 - `GATEWAY_DELAY_SCALE` (padrão `1`) multiplica os atrasos; só os testes usam valor menor. O modo padrão segue a tabela do brief e não precisa de chave.
 
 ## Interface web — rotas

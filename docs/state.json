@@ -44,31 +44,31 @@
       "id": "F04",
       "name": "Gateway simulado e confirmação assíncrona",
       "wave": "W3",
-      "status": "planned",
+      "status": "in_evaluation",
       "folder": "docs/features/F04-gateway",
-      "branch": null,
-      "pr": null,
+      "branch": "feat/F04-gateway",
+      "pr": "https://github.com/pedrohubner/mba-ia-catraca/pull/6",
       "latestReport": null
     },
     {
       "id": "F05",
       "name": "API de parceiros",
       "wave": "W3",
-      "status": "planned",
+      "status": "in_evaluation",
       "folder": "docs/features/F05-api-parceiros",
-      "branch": null,
-      "pr": null,
+      "branch": "feat/F05-api-parceiros",
+      "pr": "https://github.com/pedrohubner/mba-ia-catraca/pull/7",
       "latestReport": null
     },
     {
       "id": "F06",
       "name": "Check-in",
       "wave": "W3",
-      "status": "planned",
+      "status": "done",
       "folder": "docs/features/F06-checkin",
-      "branch": null,
-      "pr": null,
-      "latestReport": null
+      "branch": "feat/F06-checkin",
+      "pr": "https://github.com/pedrohubner/mba-ia-catraca/pull/5",
+      "latestReport": "docs/features/F06-checkin/evaluations/2026-12-06-1635-56347bd.md"
     },
     {
       "id": "F07",
