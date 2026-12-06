@@ -13,7 +13,7 @@ Feature: Check-in · PRD: F06-CA01…CA07 · Cross-feature: **XF-09** (F02 → F
 - `novo() { curl -s -b ${3:-a.txt} -o /dev/null -w "%{redirect_url}" -d "name=$1&startsAt=$FUT&venue=Bar&capacity=$2&price=100,00" $WEB/organizador/eventos/novo | grep -oE 'evt_[a-z0-9]+'; }`; `pub() { curl -s -b ${2:-a.txt} -o /dev/null -X POST $WEB/organizador/eventos/$1/publicar; }`.
 - `comprar() { curl -s -b p.txt -o /dev/null -d "cardNumber=4000000000000001" $WEB/eventos/$1/comprar; }` (sem a F04 o gateway não responde na branch: os status são ajustados por SQL).
 - `cod() { SQL "select code from tickets where event_id='$1' order by created_at desc limit 1"; }`.
-- `checkin() { curl -s -b ${3:-a.txt} -w "\n%{http_code}" -d "code=$2" $WEB/organizador/eventos/$1/checkin | grep -oE 'id="checkin-result">[^<]*|^[0-9]{3}$'; }`.
+- `checkin() { curl -s -b ${3:-a.txt} -w "\n%{http_code}" -d "code=$2" $WEB/organizador/eventos/$1/checkin | grep -oE 'id="checkin-result"[^>]*>[^<]*|^[0-9]{3}$'; }`.
 - Cenário: `E=$(novo "F06 E" 10); pub $E`; comprar 4× em `$E` e guardar os códigos `C1..C4`; `SQL "update tickets set status='confirmed' where code in ('$C1','$C2')"`; `SQL "update tickets set status='declined' where code='$C3'"` (`C4` fica `pending`). `F=$(novo "F06 F" 5); pub $F`; comprar 1× em `$F` → `CF`, confirmado por SQL.
 
 ## Itens
@@ -28,7 +28,7 @@ Feature: Check-in · PRD: F06-CA01…CA07 · Cross-feature: **XF-09** (F02 → F
 | C06 | Normalização | `checkin $E " $(echo $C2 \| tr A-Z a-z) "` (minúsculas e espaços) | `Entrada liberada` |
 | C07 | Evento cancelado e precedência | `SQL "update events set status='cancelled' where id='$F'"`; `checkin $F $CF`; `checkin $F ZZZZZZZZ`; `checkin $F $C1` (código de `$E`) | `Evento cancelado`; `Ingresso inválido para este evento`; `Ingresso inválido para este evento` |
 | C08 | Só o dono (R13, XF-09) | `checkin $E $C2 b.txt`; `checkin $E $C2 p.txt`; sem cookie | B: `404` sem a mensagem nem dados do evento; participante: `403`; visitante: `302` para `/entrar` |
-| C09 | Check-ins simultâneos | novo ingresso confirmado `C5` em `$E`; `seq 10 \| xargs -P 10 -I{} curl -s -b a.txt -d "code=$C5" $WEB/organizador/eventos/$E/checkin \| grep -oE 'id="checkin-result">[^<]*' \| sort \| uniq -c` | `1` `Entrada liberada` e `9` `Ingresso já utilizado` |
+| C09 | Check-ins simultâneos | novo ingresso confirmado `C5` em `$E`; `seq 10 \| xargs -P 10 -I{} curl -s -b a.txt -d "code=$C5" $WEB/organizador/eventos/$E/checkin \| grep -oE 'id="checkin-result"[^>]*>[^<]*' \| sort \| uniq -c` | `1` `Entrada liberada` e `9` `Ingresso já utilizado` |
 | C10 | Ingressos de todos os canais (XF-10) | `./scripts/gates.sh` e a saída verbose de `tests/f06` (`docker compose -f docker-compose.gates.yml run --rm tests npx vitest run tests/f06 --reporter=verbose` após `build tests`) | o teste XF-10 passa: ingressos de `purchaseTicket` com canal `web` e `partner`, confirmados, dão `Entrada liberada`; ingresso de outro evento dá inválido; pendente recém-comprado dá não confirmado |
 | C11 | Testes automatizados | `./scripts/gates.sh; echo "exit=$?"` | `exit=0` |
 
