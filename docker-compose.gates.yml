@@ -1,4 +1,5 @@
 # Ambiente isolado dos gates: Postgres descartável (tmpfs) + container de testes.
+# O nome do projeto pode ser trocado com -p (ver scripts/gates.sh) para rodar gates de worktrees em paralelo.
 name: catraca-gates
 
 services:
@@ -20,7 +21,6 @@ services:
     build:
       context: .
       target: test
-    image: catraca-tests:local
     environment:
       DATABASE_URL: postgres://catraca:catraca@db:5432/catraca_test
       PARTNER_API_KEY: test-partner-key
