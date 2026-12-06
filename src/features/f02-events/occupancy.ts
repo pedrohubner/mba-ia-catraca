@@ -12,6 +12,11 @@ export function setOccupiedSeatsCounter(fn: OccupiedSeatsCounter): void {
   counter = fn;
 }
 
+/** Contador registrado no momento (os testes usam para restaurar depois de trocar por um falso). */
+export function getOccupiedSeatsCounter(): OccupiedSeatsCounter {
+  return counter;
+}
+
 export function countOccupiedSeats(db: Queryable, eventId: string): Promise<number> {
   return counter(db, eventId);
 }
