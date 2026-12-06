@@ -1,22 +1,21 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { setOccupiedSeatsCounter } from '../../src/features/f02-events/index.js';
-import { countOccupiedSeats } from '../../src/features/f02-events/occupancy.js';
+import { getOccupiedSeatsCounter, type OccupiedSeatsCounter } from '../../src/features/f02-events/occupancy.js';
 import { buildTestApp, loginAs, postForm, SEED, type TestContext } from '../helpers/app.js';
 import { createPublishedEvent } from '../helpers/events.js';
 
 let ctx: TestContext;
 let a: string;
-let original: typeof countOccupiedSeats;
+let original: OccupiedSeatsCounter;
 
 beforeAll(async () => {
   ctx = await buildTestApp();
   a = await loginAs(ctx.app, SEED.organizerA);
   // Guarda o contador registrado pelas features (o real, a partir da F03) para restaurar depois.
-  original = (db, id) => countOccupiedSeats(db, id);
+  original = getOccupiedSeatsCounter();
 });
 afterEach(() => {
-  const restore = original;
-  setOccupiedSeatsCounter(async (db, id) => restore(db, id));
+  setOccupiedSeatsCounter(original);
 });
 afterAll(async () => {
   await ctx.close();

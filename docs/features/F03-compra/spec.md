@@ -57,6 +57,7 @@ Como a contagem e a inserção acontecem com a linha do evento travada, duas com
 
 - `registry.ts`: + `purchaseFeature`.
 - `tests/helpers/`: + `tickets.ts` (`buyOnWeb`, `setTicketStatus`).
+- `f02-events/occupancy.ts`: + `getOccupiedSeatsCounter()`, para o teste de lotação da F02 restaurar o contador real da F03 depois de trocá-lo por um falso (`tests/f02/capacity.test.ts`).
 
 ## Riscos
 
