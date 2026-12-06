@@ -24,6 +24,7 @@ const NOTICES: Record<string, string> = {
   criado: 'Evento criado como rascunho.',
   salvo: 'Evento atualizado.',
   publicado: 'Evento publicado.',
+  cancelado: 'Evento cancelado. Ingressos confirmados foram estornados e os pendentes, cancelados.',
 };
 
 export const CANCELLED_MESSAGE = 'Evento cancelado não pode ser editado.';

@@ -5,6 +5,7 @@ import { purchaseFeature } from './f03-purchase/feature.js';
 import { gatewayFeature } from './f04-gateway/feature.js';
 import { partnerApiFeature } from './f05-partner-api/feature.js';
 import { checkinFeature } from './f06-checkin/feature.js';
+import { cancellationFeature } from './f07-cancellation/feature.js';
 
 /**
  * Features registradas, na ordem de registro.
@@ -17,4 +18,5 @@ export const features: Feature[] = [
   gatewayFeature,
   partnerApiFeature,
   checkinFeature,
+  cancellationFeature,
 ];
