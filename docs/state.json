@@ -24,19 +24,19 @@
       "id": "F02",
       "name": "Eventos do organizador e vitrine",
       "wave": "W1",
-      "status": "in_progress",
+      "status": "done",
       "folder": "docs/features/F02-eventos",
       "branch": "feat/F02-eventos",
-      "pr": null,
-      "latestReport": null
+      "pr": "https://github.com/pedrohubner/mba-ia-catraca/pull/2",
+      "latestReport": "docs/features/F02-eventos/evaluations/2026-12-06-1622-f1ed7f9.md"
     },
     {
       "id": "F03",
       "name": "Compra pela vitrine e Meus ingressos",
       "wave": "W2",
-      "status": "planned",
+      "status": "in_progress",
       "folder": "docs/features/F03-compra",
-      "branch": null,
+      "branch": "feat/F03-compra",
       "pr": null,
       "latestReport": null
     },
