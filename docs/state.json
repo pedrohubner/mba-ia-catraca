@@ -34,11 +34,11 @@
       "id": "F03",
       "name": "Compra pela vitrine e Meus ingressos",
       "wave": "W2",
-      "status": "in_progress",
+      "status": "done",
       "folder": "docs/features/F03-compra",
       "branch": "feat/F03-compra",
-      "pr": null,
-      "latestReport": null
+      "pr": "https://github.com/pedrohubner/mba-ia-catraca/pull/3",
+      "latestReport": "docs/features/F03-compra/evaluations/2026-12-06-1627-e7c5257.md"
     },
     {
       "id": "F04",
