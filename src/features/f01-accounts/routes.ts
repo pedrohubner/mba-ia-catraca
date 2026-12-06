@@ -3,7 +3,7 @@ import type { AppDeps } from '../../deps.js';
 import { verifyPassword } from './passwords.js';
 import { endSession, SESSION_COOKIE, startSession } from './session.js';
 import { createUser, findUserByEmail } from './users.js';
-import { homePlaceholder, loginPage, organizerHome, signupPage } from './views.js';
+import { loginPage, organizerHome, signupPage } from './views.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const HTML = 'text/html; charset=utf-8';
@@ -24,9 +24,6 @@ export function registerAccountRoutes(app: FastifyInstance, deps: AppDeps): void
     await deps.pool.query('SELECT 1');
     return { status: 'ok' };
   });
-
-  // Vitrine provisória: a F02 substitui esta rota pela vitrine real.
-  app.get('/', async (request, reply) => reply.type(HTML).send(homePlaceholder(request.user)));
 
   app.get('/cadastro', async (request, reply) => reply.type(HTML).send(signupPage(request.user)));
 

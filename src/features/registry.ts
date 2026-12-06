@@ -1,5 +1,6 @@
 import type { Feature } from './types.js';
 import { accountsFeature } from './f01-accounts/feature.js';
+import { eventsFeature } from './f02-events/feature.js';
 
 /**
  * Features registradas, na ordem de registro.
@@ -7,4 +8,5 @@ import { accountsFeature } from './f01-accounts/feature.js';
  */
 export const features: Feature[] = [
   accountsFeature,
+  eventsFeature,
 ];
