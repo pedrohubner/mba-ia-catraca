@@ -1,0 +1,44 @@
+# Ambiente do produto. Nome de projeto fixo: ./scripts/down.sh encontra tudo que ./scripts/up.sh criou.
+name: catraca
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    # Sem "ports": o Postgres não é exposto no host.
+
+  app:
+    build:
+      context: .
+      target: runtime
+    image: catraca-app:local
+    environment:
+      PORT: "3000"
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-catraca-partner-dev-key}
+      GATEWAY_DELAY_SCALE: ${GATEWAY_DELAY_SCALE:-1}
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/health > /dev/null || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+      start_period: 5s
+    stop_grace_period: 5s
+
+volumes:
+  pgdata:
