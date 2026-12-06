@@ -44,11 +44,11 @@
       "id": "F04",
       "name": "Gateway simulado e confirmação assíncrona",
       "wave": "W3",
-      "status": "in_evaluation",
+      "status": "done",
       "folder": "docs/features/F04-gateway",
       "branch": "feat/F04-gateway",
       "pr": "https://github.com/pedrohubner/mba-ia-catraca/pull/6",
-      "latestReport": null
+      "latestReport": "docs/features/F04-gateway/evaluations/2026-12-06-1641-b2d9998.md"
     },
     {
       "id": "F05",
