@@ -36,14 +36,6 @@ ${error ? html`<p class="error" role="alert">${error}</p>` : ''}
   });
 }
 
-export function homePlaceholder(user: LayoutUser | null): string {
-  return layout({
-    title: 'Vitrine',
-    user,
-    body: html`<h1>Vitrine de eventos</h1><p>Nenhum evento à venda no momento.</p>`,
-  });
-}
-
 export function organizerHome(user: LayoutUser): string {
   return layout({
     title: 'Área do organizador',
